@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
  */
 export function arrowPillClasses(tone: "light" | "dark" = "light", className?: string) {
   return cn(
-    "group/arrow press inline-flex min-h-13 items-center justify-between gap-6 rounded-full py-1.5 ps-5 pe-1.5 text-[0.9375rem] font-medium hover:font-semibold focus-visible:font-semibold",
-    "border transition-[color,border-color,box-shadow,transform,font-weight,letter-spacing] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+    "group/arrow press inline-flex min-h-13 items-center justify-between gap-6 rounded-full py-1.5 ps-5 pe-1.5 text-[0.9375rem] font-medium",
+    "border transition-[color,border-color,box-shadow,transform,filter] duration-[280ms] ease-[cubic-bezier(0.2,0.8,0.2,1)]",
     "focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
     tone === "light" ? "liquid-light border-white/70 text-primary-foreground" : "liquid border-white/15 hover:border-white/30",
     className,

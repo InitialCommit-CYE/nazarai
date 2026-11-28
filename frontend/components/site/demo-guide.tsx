@@ -127,7 +127,7 @@ export function DemoGuide({ role, email, pathname }: { role: AppRole; email: str
       <button
         type="button"
         onClick={() => setGuide("open")}
-        className="liquid press fixed right-4 bottom-4 z-50 flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition-[border-color,box-shadow,transform,font-weight] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:font-semibold"
+        className="liquid press fixed right-4 bottom-4 z-50 flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition-[border-color,box-shadow,transform,filter] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:font-semibold"
       >
         <Compass className="size-4" aria-hidden /> Show guide
       </button>

@@ -313,7 +313,7 @@ function RunButton({ phase, uploadPct, disabled, onClick }: { phase: Phase; uplo
         "group/arrow press relative mt-6 flex h-14 w-full items-center overflow-hidden rounded-full border text-base font-medium transition-[background-color,color,border-color,box-shadow,transform,font-weight] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:outline-none",
         running
           ? "justify-center border-transparent bg-white/[0.07] text-foreground"
-          : "liquid-light justify-between border-white/70 ps-6 pe-1.5 text-primary-foreground hover:font-semibold disabled:pointer-events-none disabled:opacity-40",
+          : "liquid-light justify-between border-white/70 ps-6 pe-1.5 text-primary-foreground disabled:pointer-events-none disabled:opacity-40",
       )}
     >
       <span
