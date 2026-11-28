@@ -434,14 +434,8 @@
 }
 
 /* ---------- Scroll-driven landing (pure CSS). Browsers without scroll timelines get the static page. ---------- */
-/* Without scroll timelines the grades are a plain horizontal strip you can swipe. */
-.sd-hs-viewport { overflow-x: auto; scroll-snap-type: x proximity; }
-.sd-arch { transform: translateY(var(--arch, 0px)); }
-@keyframes sd-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes sd-lift-away { to { transform: translateY(-140px); opacity: 0; } }
 @keyframes sd-push-forward { to { transform: translateY(14%) scale(1.5) rotate(-14deg); opacity: 0; } }
-@keyframes sd-hs-move { from { transform: translateX(0); } to { transform: translateX(calc(-100% + 100vw)); } }
-@keyframes sd-dial { from { transform: rotate(-35deg); } to { transform: rotate(35deg); } }
 @keyframes sd-from-left { from { transform: translateX(-22vw); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes sd-from-right { from { transform: translateX(22vw); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes sd-from-left-sm { from { transform: translateX(-80px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -455,20 +449,9 @@
 @keyframes sd-turn-in { from { transform: rotate(-50deg) scale(0.78); opacity: 0.15; } to { transform: none; opacity: 1; } }
 
 @supports (animation-timeline: view()) {
-  .sd-progress {
-    position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px; background: #f4f3ef; transform-origin: 0 50%;
-    animation: sd-grow-x linear both; animation-timeline: scroll(root);
-  }
   .sd-hero { view-timeline: --hero block; }
   .sd-hero-copy { animation: sd-lift-away linear both; animation-timeline: --hero; animation-range: exit 0% exit 70%; }
   .sd-hero-eye { animation: sd-push-forward linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
-
-  /* Pinned horizontal story: vertical scroll drives the grades sideways, along an arch, each retina turning. */
-  .sd-hs { height: 360vh; view-timeline: --hs block; }
-  .sd-hs-viewport { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
-  .sd-hs-track { animation: sd-hs-move linear both; animation-timeline: --hs; animation-range: contain 0% contain 100%; }
-  .sd-hs-turn { animation: sd-dial linear both; animation-timeline: --hs; animation-range: contain 0% contain 100%; }
-  .sd-hs-bar { transform-origin: 0 50%; animation: sd-grow-x linear both; animation-timeline: --hs; animation-range: contain 0% contain 100%; }
 
   .sd-left { animation: sd-from-left linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
   .sd-right { animation: sd-from-right linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }

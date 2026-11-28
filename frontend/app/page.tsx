@@ -1,5 +1,4 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -28,9 +27,6 @@ const GRADES = [
   { file: "grade3-severe.jpg", g: 3, label: "Severe", action: "Refer urgently", dot: "bg-urgent" },
   { file: "grade4-proliferative.jpg", g: 4, label: "Proliferative", action: "Refer urgently", dot: "bg-urgent" },
 ] as const;
-
-/* Vertical offsets that lay the five grade retinas out on an arch. */
-const ARCH = [72, 18, 0, 18, 72];
 
 const BANDS: [string, string[]][] = [
   ["sd-band", ["Quality gate", "Grade 0 to 4", "Where it looked", "Urdu and English"]],
@@ -102,7 +98,6 @@ function SectionIntro({ label, title, muted, children, centered }: { label: stri
 export default function Home() {
   return (
     <div className="-mt-[4.75rem] overflow-x-clip">
-      <div className="sd-progress" aria-hidden="true" />
       {/* 1 · The front door */}
       <section className="sd-hero relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-12 px-5 pt-32 pb-28 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-28">
         <div className="sd-hero-copy relative z-10 max-w-[46rem]">
@@ -232,49 +227,36 @@ export default function Home() {
         ))}
       </div>
 
-      {/* 2b · All five stages of the disease: the scroll moves them sideways along an arch, each retina turning */}
-      <section aria-labelledby="grades-title" className="sd-hs">
-        <div className="sd-hs-viewport">
-          <div className="sd-hs-track flex w-max items-center gap-[14vw] sm:gap-[7vw] px-5 py-10 sm:px-[7vw]">
-            <div className="w-[min(82vw,28rem)] shrink-0 snap-start">
-              <h2 id="grades-title" className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] tracking-[-0.04em]">
-                Five grades
-                <br />
-                <span className="text-[#6b7178]">Three actions</span>
-              </h2>
-              <p className="mt-6 max-w-sm text-[1.0625rem] leading-[1.7] text-ink-muted">
-                From a healthy retina to sight-threatening disease. NazarAI turns every grade into one clear action.
-              </p>
-              <p className="mt-4 text-xs text-muted-foreground">IDRiD photos with their published reference grades · CC BY 4.0</p>
-            </div>
-            {GRADES.map((g, i) => (
-              <figure
-                key={g.g}
-                className="sd-arch group w-[min(70vw,24rem)] shrink-0 snap-center"
-                style={{ "--arch": `${ARCH[i]}px` } as CSSProperties}
-              >
+      {/* 2b · All five stages of the disease, as the model sees them */}
+      <section aria-labelledby="grades-title" className="border-t border-white/[0.06]">
+        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-28">
+          <div className="reveal flex flex-wrap items-end justify-between gap-6">
+            <h2 id="grades-title" className="font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.1]">
+              Five grades
+              <br />
+              <span className="text-[#6b7178]">Three actions</span>
+            </h2>
+            <p className="text-xs text-muted-foreground">IDRiD photos with their published reference grades · CC BY 4.0</p>
+          </div>
+          <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
+            {GRADES.map((g) => (
+              <li key={g.g} className="reveal group">
                 <div className="relative aspect-square">
                   <div className="aperture-ring absolute inset-0" />
-                  <div className="sd-hs-turn absolute inset-[8%] overflow-hidden rounded-full bg-black">
-                    <Image src={`/demo/${g.file}`} alt={`Retina photo, reference grade ${g.g} (${g.label})`} fill sizes="(min-width: 1024px) 384px, 70vw" className="scale-[1.3] object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.42]" />
+                  <div className="absolute inset-[8%] overflow-hidden rounded-full bg-black">
+                    <Image src={`/demo/${g.file}`} alt={`Retina photo, reference grade ${g.g} (${g.label})`} fill sizes="(min-width: 1024px) 220px, 45vw" className="scale-[1.3] object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.42]" />
                   </div>
                 </div>
-                <figcaption className="mt-6 flex items-end gap-4">
-                  <span className="font-display text-6xl leading-none tracking-[-0.05em]">{g.g}</span>
-                  <span>
-                    <span className="block text-lg font-medium tracking-[-0.01em]">{g.label}</span>
-                    <span className="mt-1 flex items-center gap-2 text-[0.8125rem] text-ink-muted">
-                      <span className={`size-1.5 rounded-full ${g.dot}`} aria-hidden="true" />
-                      {g.action}
-                    </span>
-                  </span>
-                </figcaption>
-              </figure>
+                <p className="mt-6 text-lg font-medium tracking-[-0.01em]">
+                  {g.g} <span className="text-muted-foreground">{g.label}</span>
+                </p>
+                <p className="mt-2 flex items-center gap-2 text-[0.8125rem] text-ink-muted">
+                  <span className={`size-1.5 rounded-full ${g.dot}`} aria-hidden="true" />
+                  {g.action}
+                </p>
+              </li>
             ))}
-          </div>
-          <div className="mx-5 mt-4 h-px bg-white/10 sm:mx-[7vw]" aria-hidden="true">
-            <div className="sd-hs-bar h-px bg-foreground" />
-          </div>
+          </ul>
         </div>
       </section>
 
