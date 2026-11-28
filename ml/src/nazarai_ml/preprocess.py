@@ -1,9 +1,9 @@
 """Shared fundus preprocessing used by BOTH training and inference.
 
 Never re-implement any of these steps elsewhere: a train/inference mismatch silently
-destroys accuracy (CLAUDE.md section 12). The backend imports this module directly.
+destroys accuracy (project spec, section 12). The backend imports this module directly.
 
-Pipeline (CLAUDE.md section 4.2):
+Pipeline (project spec, section 4.2):
     1. crop the black border around the circular fundus
     2. pad to square and resize (default 384x384)
     3. Ben Graham local-average subtraction, then a circular mask

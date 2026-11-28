@@ -1,4 +1,4 @@
-"""Evaluate the exported model and write ml/reports/metrics.json + plots (CLAUDE.md section 4.4).
+"""Evaluate the exported model and write ml/reports/metrics.json + plots (project spec, section 4.4).
 
     python -m nazarai_ml.evaluate --run /kaggle/working/run1 \
         --manifests /kaggle/working/manifests --reports /kaggle/working/reports

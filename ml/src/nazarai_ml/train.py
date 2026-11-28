@@ -1,4 +1,4 @@
-"""Train the ordinal-regression DR model (CLAUDE.md section 4.3). Designed for a Kaggle GPU.
+"""Train the ordinal-regression DR model (project spec, section 4.3). Designed for a Kaggle GPU.
 
     python -m nazarai_ml.train --manifests /kaggle/working/manifests --out /kaggle/working/run1 \
         --backbone efficientnet_b3 --size 384 --epochs 12 --batch-size 24

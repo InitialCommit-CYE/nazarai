@@ -1,4 +1,4 @@
-"""Export the trained checkpoint to ONNX and verify parity with PyTorch (CLAUDE.md section 4.6).
+"""Export the trained checkpoint to ONNX and verify parity with PyTorch (project spec, section 4.6).
 
     python -m nazarai_ml.export_onnx --run /kaggle/working/run1
 """

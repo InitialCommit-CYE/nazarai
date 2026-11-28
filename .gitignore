@@ -38,6 +38,3 @@ supabase/.temp
 Thumbs.db
 .idea/
 
-# Claude Code local state
-.claude/scheduled_tasks.lock
-.claude/settings.local.json

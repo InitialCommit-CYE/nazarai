@@ -14,7 +14,7 @@ def build_model(backbone: str = "efficientnet_b3", pretrained: bool = True, drop
 
 
 def gradcam_target_layer(model: torch.nn.Module, backbone: str) -> torch.nn.Module:
-    """Last convolutional block used by Grad-CAM (CLAUDE.md section 4.5)."""
+    """Last convolutional block used by Grad-CAM (project spec, section 4.5)."""
     if backbone.startswith("efficientnet"):
         return model.conv_head
     if backbone.startswith("convnext"):

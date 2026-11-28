@@ -16,5 +16,5 @@ enabled = true
 file_size_limit = "10MiB"
 
 [auth]
-# No end-user authentication in the competition MVP (out of scope per CLAUDE.md section 2.5).
+# No end-user authentication in the competition MVP (out of scope per project spec, section 2.5).
 enabled = true

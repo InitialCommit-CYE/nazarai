@@ -2,7 +2,7 @@
 
 Shared by evaluation and the backend so the deployed rule is exactly the evaluated rule.
 
-Safety rules (CLAUDE.md section 7):
+Safety rules (project spec, section 7):
 * "Referable DR" = grade >= 2, OR continuous score >= the referral threshold. The referral
   threshold is chosen on VALIDATION data for high sensitivity and sits below the grade-2
   cut-off, so it creates a safety band: grade-1 scores close to moderate NPDR are referred

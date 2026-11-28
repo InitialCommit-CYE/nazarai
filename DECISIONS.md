@@ -1,6 +1,6 @@
 # Decisions log
 
-One line per significant decision (CLAUDE.md section 12). Newest last.
+One line per significant decision. Newest last.
 
 ## Infrastructure (approved update, 2026-11-25)
 - **Supabase PostgreSQL** replaces SQLite/in-memory storage for screenings and reports; one database, no competing stores.
@@ -11,7 +11,7 @@ One line per significant decision (CLAUDE.md section 12). Newest last.
 - **FastAPI on Hugging Face Spaces (Docker, port 7860, uid 1000)**; weights downloaded at startup from a private HF model repo, never committed.
 - **Python 3.12** (not 3.11) in Docker and locally: the pinned NumPy 2.5 / PyTorch 2.15 stack was tested on 3.12, and 3.11 was not available on the dev machine.
 - **Node 24 LTS, Next.js 16.4.6 with Cache Components** (the create-next-app default). Pages that read URL params are wrapped in `<Suspense>`; GET handlers call `connection()`.
-- **v0**: `docs/V0_UI_PROMPT.md` is a complete prompt for the existing component structure. v0 was not available to Claude Code, so the UI was implemented directly; v0 output should be merged component-by-component into `frontend/components`, keeping `lib/client/api.ts` as the only data layer.
+- **UI**: built directly as components in `frontend/components`, with `lib/client/api.ts` as the only data layer.
 
 ## ML
 - Shared ML code is a package, `ml/src/nazarai_ml/`, imported by training, evaluation **and** the backend (`backend/app/__init__.py` adds it to `sys.path`). One preprocessing implementation.
@@ -46,7 +46,7 @@ One line per significant decision (CLAUDE.md section 12). Newest last.
 - **Git workflow: commit straight to `main`**, no pull requests. Run `npm run build` before pushing UI changes, since `main` is the live site.
 
 ## Accounts, roles and patient records (team decision, 2026-11-26)
-- **Scope change: full accounts + roles + patient portal**, chosen by the team lead (supersedes "user accounts and authentication" being out of scope in CLAUDE.md §2.5). Details: `docs/SECURITY.md`.
+- **Scope change: full accounts + roles + patient portal**, chosen by the team lead (supersedes "user accounts and authentication" being out of scope in the original plan). Details: `docs/SECURITY.md`.
 - **Authorisation lives in Postgres RLS**, not the UI: every table has RLS, anon gets nothing, policies call `private.*` security-definer helpers (avoids recursive RLS on `profiles`). Pages/actions/routes use a user-scoped client (`lib/supabase/server.ts`); the service role is kept only for AI results, reports, temporary storage and staff accounts.
 - **Clinic admins cannot read patient data** (brief: admins must not get unrestricted access to medical records). They see staff, aggregate stats (`clinic_stats`) and the audit log.
 - **AI results are immutable for users**: no INSERT/UPDATE grants on `screenings`; referral follow-up only via `review_screening()`, which never touches grade/urgency.

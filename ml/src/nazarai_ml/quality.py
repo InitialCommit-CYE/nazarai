@@ -1,4 +1,4 @@
-"""Heuristic image-quality gate (CLAUDE.md section 4.1). Runs BEFORE grading.
+"""Heuristic image-quality gate (project spec, section 4.1). Runs BEFORE grading.
 
 A rejected image is never graded. Thresholds are configurable through QualityConfig (and,
 in the backend, through environment variables) and were chosen to be conservative:
