@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -27,6 +28,14 @@ const GRADES = [
   { file: "grade4-proliferative.jpg", g: 4, label: "Proliferative", action: "Refer urgently", dot: "bg-urgent" },
 ] as const;
 
+/* Vertical offsets that lay the five grade retinas out on an arch. */
+const ARCH = [72, 18, 0, 18, 72];
+
+const BANDS: [string, string[]][] = [
+  ["sd-band", ["Quality gate", "Grade 0 to 4", "Where it looked", "Urdu and English"]],
+  ["sd-band-rev", ["Refer urgently", "Refer", "Rescreen in 12 months", "Retake the photo"]],
+];
+
 const OUTCOMES = [
   { label: "Rescreen in 12 months", dot: "bg-routine" },
   { label: "Refer to an eye specialist", dot: "bg-refer" },
@@ -43,9 +52,9 @@ const SAFETY = [
   ["Tuned for sensitivity", "A missed eye costs more than an extra visit, so the threshold over-refers."],
 ];
 
-function Retina({ heat, size, scan, breathe, radar, priority }: { heat?: boolean; size: string; scan?: boolean; breathe?: boolean; radar?: boolean; priority?: boolean }) {
+function Retina({ heat, size, scan, breathe, radar, priority, className }: { heat?: boolean; size: string; scan?: boolean; breathe?: boolean; radar?: boolean; priority?: boolean; className?: string }) {
   return (
-    <div className={`relative shrink-0 overflow-hidden rounded-full bg-black ${size}`}>
+    <div className={`relative shrink-0 overflow-hidden rounded-full bg-black ${size} ${className ?? ""}`}>
       <Image
         src={heat ? retinaHeat : retina}
         alt={heat ? "Retina photo with the AI attention heatmap over it" : "A colour retina (fundus) photo"}
@@ -76,11 +85,11 @@ function SectionIntro({ label, title, muted, children, centered }: { label: stri
     <div className={`reveal ${centered ? "mx-auto max-w-4xl text-center" : "max-w-3xl"}`}>
       <p className="eyebrow">{label}</p>
       <h2 className="font-display mt-5 text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.1] text-balance">
-        {title}
+        <span className="sd-left inline-block">{title}</span>
         {muted && (
           <>
             <br />
-            <span className="text-[#6b7178]">{muted}</span>
+            <span className="sd-right inline-block text-[#6b7178]">{muted}</span>
           </>
         )}
       </h2>
@@ -92,9 +101,10 @@ function SectionIntro({ label, title, muted, children, centered }: { label: stri
 export default function Home() {
   return (
     <div className="-mt-[4.75rem] overflow-x-clip">
+      <div className="sd-progress" aria-hidden="true" />
       {/* 1 · The front door */}
-      <section className="relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-12 px-5 pt-32 pb-28 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-28">
-        <div className="relative z-10 max-w-[46rem]">
+      <section className="sd-hero relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-12 px-5 pt-32 pb-28 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-28">
+        <div className="sd-hero-copy relative z-10 max-w-[46rem]">
           <p className="flex items-center gap-3 text-[0.8125rem] text-ink-muted">
             <span className="size-2 rounded-full border-2 border-foreground" aria-hidden />
             Diabetic eye screening for Pakistan’s clinics
@@ -117,7 +127,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="relative mx-auto flex aspect-square w-full max-w-[32rem] items-center justify-center">
+        <div className="sd-hero-eye relative mx-auto flex aspect-square w-full max-w-[32rem] items-center justify-center">
           <div className="orbit absolute inset-0" aria-hidden="true" />
           <div className="aperture-ring absolute inset-[9%] border-white/10" />
           <Retina size="size-[64%]" scan breathe radar priority />
@@ -174,7 +184,7 @@ export default function Home() {
               </h3>
               <ol className="mt-10">
                 {STEPS.map((s) => (
-                  <li key={s.n} className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-white/[0.07] py-6 last:border-b">
+                  <li key={s.n} className="sd-step grid grid-cols-[2.5rem_1fr] gap-4 border-t border-white/[0.07] py-6 last:border-b">
                     <span className="pt-1 font-mono text-xs text-muted-foreground">{s.n}</span>
                     <div>
                       <p className="text-xl font-medium tracking-[-0.02em]">{s.title}</p>
@@ -187,7 +197,7 @@ export default function Home() {
 
             <div className="relative mx-auto flex aspect-square w-full max-w-[34rem] items-center justify-center">
               <div className="orbit absolute inset-0" aria-hidden="true" />
-              <Retina heat radar size="size-[76%]" />
+              <Retina heat radar size="size-[76%]" className="sd-turn-in" />
               <Reading label="Photo quality" className="drift top-[14%] left-0">
                 <span className="flex items-center gap-2">
                   <span className="size-2 rounded-full bg-routine" aria-hidden /> Passed
@@ -201,42 +211,68 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2b · All five stages of the disease, as the model sees them */}
-      <section aria-labelledby="grades-title" className="border-t border-white/[0.06]">
-        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-28">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 id="grades-title" className="font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.1]">
-              Five grades
-              <br />
-              <span className="text-[#6b7178]">Three actions</span>
-            </h2>
-            <p className="text-xs text-muted-foreground">IDRiD photos with their published reference grades · CC BY 4.0</p>
+      {/* Words that move sideways with the scroll */}
+      <div aria-hidden="true" className="overflow-hidden border-t border-white/[0.06] py-16 sm:py-20">
+        {BANDS.map(([cls, words]) => (
+          <div key={cls} className={`${cls} flex w-max gap-[0.6em] whitespace-nowrap font-display text-[clamp(2.75rem,8vw,7rem)] leading-[1.1] tracking-[-0.045em]`}>
+            {[...words, ...words].map((w, i) => (
+              <span key={i} className={i % 2 ? "text-[#2a2d33]" : "text-foreground"}>
+                {w} <span className="text-[#2a2d33]">·</span>
+              </span>
+            ))}
           </div>
-          <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
-            {GRADES.map((g) => (
-              <li key={g.g} className="reveal group">
+        ))}
+      </div>
+
+      {/* 2b · All five stages of the disease: the scroll moves them sideways along an arch, each retina turning */}
+      <section aria-labelledby="grades-title" className="sd-hs">
+        <div className="sd-hs-viewport">
+          <div className="sd-hs-track flex w-max items-center gap-[14vw] sm:gap-[7vw] px-5 py-10 sm:px-[7vw]">
+            <div className="w-[min(82vw,28rem)] shrink-0 snap-start">
+              <h2 id="grades-title" className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.05] tracking-[-0.04em]">
+                Five grades
+                <br />
+                <span className="text-[#6b7178]">Three actions</span>
+              </h2>
+              <p className="mt-6 max-w-sm text-[1.0625rem] leading-[1.7] text-ink-muted">
+                From a healthy retina to sight-threatening disease. NazarAI turns every grade into one clear action.
+              </p>
+              <p className="mt-4 text-xs text-muted-foreground">IDRiD photos with their published reference grades · CC BY 4.0</p>
+            </div>
+            {GRADES.map((g, i) => (
+              <figure
+                key={g.g}
+                className="sd-arch group w-[min(70vw,24rem)] shrink-0 snap-center"
+                style={{ "--arch": `${ARCH[i]}px` } as CSSProperties}
+              >
                 <div className="relative aspect-square">
                   <div className="aperture-ring absolute inset-0" />
-                  <div className="absolute inset-[8%] overflow-hidden rounded-full bg-black">
-                    <Image src={`/demo/${g.file}`} alt={`Retina photo, reference grade ${g.g} (${g.label})`} fill sizes="(min-width: 1024px) 220px, 45vw" className="scale-[1.3] object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.42]" />
+                  <div className="sd-hs-turn absolute inset-[8%] overflow-hidden rounded-full bg-black">
+                    <Image src={`/demo/${g.file}`} alt={`Retina photo, reference grade ${g.g} (${g.label})`} fill sizes="(min-width: 1024px) 384px, 70vw" className="scale-[1.3] object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.42]" />
                   </div>
                 </div>
-                <p className="mt-6 text-lg font-medium tracking-[-0.01em]">
-                  {g.g} <span className="text-muted-foreground">{g.label}</span>
-                </p>
-                <p className="mt-2 flex items-center gap-2 text-[0.8125rem] text-ink-muted">
-                  <span className={`size-1.5 rounded-full ${g.dot}`} aria-hidden="true" />
-                  {g.action}
-                </p>
-              </li>
+                <figcaption className="mt-6 flex items-end gap-4">
+                  <span className="font-display text-6xl leading-none tracking-[-0.05em]">{g.g}</span>
+                  <span>
+                    <span className="block text-lg font-medium tracking-[-0.01em]">{g.label}</span>
+                    <span className="mt-1 flex items-center gap-2 text-[0.8125rem] text-ink-muted">
+                      <span className={`size-1.5 rounded-full ${g.dot}`} aria-hidden="true" />
+                      {g.action}
+                    </span>
+                  </span>
+                </figcaption>
+              </figure>
             ))}
-          </ul>
+          </div>
+          <div className="mx-5 mt-4 h-px bg-white/10 sm:mx-[7vw]" aria-hidden="true">
+            <div className="sd-hs-bar h-px bg-foreground" />
+          </div>
         </div>
       </section>
 
       {/* 3 · The decision, the evidence */}
       <section id="evidence" className="scroll-mt-28 px-3 sm:px-5">
-        <div className="reveal mx-auto max-w-[88rem] rounded-[28px] bg-[#d6d1c6] px-6 py-12 text-[#14110d] sm:px-12 sm:py-16">
+        <div className="sd-open mx-auto max-w-[88rem] rounded-[28px] bg-[#d6d1c6] px-6 py-12 text-[#14110d] sm:px-12 sm:py-16">
           <p className="flex items-center gap-3 text-[0.8125rem] text-[#4a4339]">
             <span className="size-2 rounded-full bg-refer ring-[1.5px] ring-black/25" aria-hidden="true" />
             Then one clear instruction
@@ -259,7 +295,13 @@ export default function Home() {
           <div className="max-w-3xl">
             <p className="eyebrow">Evidence, openly shared</p>
             <p className="font-display mt-6 text-[clamp(4.5rem,10vw,7rem)] leading-none tracking-[-0.06em] tabular-nums">
-              99.4<span className="text-[0.5em] tracking-[-0.03em]">%</span>
+              <span className="sr-only">99.4%</span>
+              <span aria-hidden="true">
+                <span className="sd-count">
+                  <span className="sd-count-static">99</span>
+                </span>
+                .4<span className="text-[0.5em] tracking-[-0.03em]">%</span>
+              </span>
             </p>
             <p className="mt-6 text-[1.0625rem] leading-[1.7] text-ink-muted">
               of eyes that needed a specialist were caught (321 of 323) on 516 photos from IDRiD, an Indian dataset the model never
@@ -289,9 +331,9 @@ export default function Home() {
             </h2>
             <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed text-ink-muted">{DISCLAIMER.en}</p>
           </div>
-          <dl className="reveal grid gap-x-12 sm:grid-cols-2">
+          <dl className="grid gap-x-12 sm:grid-cols-2">
             {SAFETY.map(([t, d]) => (
-              <div key={t} className="border-t border-white/[0.07] py-6">
+              <div key={t} className="sd-alt border-t border-white/[0.07] py-6">
                 <dt className="text-lg font-medium tracking-[-0.01em]">{t}</dt>
                 <dd className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{d}</dd>
               </div>
