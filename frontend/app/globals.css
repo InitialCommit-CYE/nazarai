@@ -305,20 +305,20 @@
     box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 14px 30px -10px rgb(0 0 0 / 0.85);
   }
 
-  /* Navbar items: a warm golden glow on hover (owner's choice; the one place the site glows). */
+  /* Navbar items glow on hover with the scan line's own light (owner's choice; the one place the site glows). */
   .nav-glow {
     transition: color 250ms ease, background-color 250ms ease, box-shadow 250ms ease, text-shadow 250ms ease;
   }
   .nav-glow:hover,
   .nav-glow:focus-visible {
-    color: #f6cf72 !important;
-    text-shadow: 0 0 14px rgb(246 207 114 / 0.6);
-    background-color: rgb(232 176 75 / 0.1) !important;
-    box-shadow: inset 0 0 0 1px rgb(232 176 75 / 0.35), 0 0 22px -4px rgb(232 176 75 / 0.55);
+    color: #ffffff !important;
+    text-shadow: 0 0 12px rgb(255 255 255 / 0.55);
+    background-color: rgb(255 255 255 / 0.07) !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 0 24px -4px rgb(244 243 239 / 0.35);
   }
   .liquid-light.nav-glow-cta:hover,
   .liquid-light.nav-glow-cta:focus-visible {
-    box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgb(232 176 75 / 0.55), 0 0 26px -2px rgb(232 176 75 / 0.65), 0 14px 30px -10px rgb(0 0 0 / 0.85);
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(255 255 255 / 0.5), 0 0 28px -2px rgb(244 243 239 / 0.55), 0 14px 30px -10px rgb(0 0 0 / 0.85);
   }
 
   /* The round arrow chip inside a light pill: a small dark glass bead. */
