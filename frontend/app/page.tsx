@@ -98,7 +98,13 @@ function SectionIntro({ label, title, muted, children, centered }: { label: stri
 
 export default function Home() {
   return (
-    <div className="-mt-[4.75rem] overflow-x-clip">
+    <div className="relative -mt-[4.75rem] overflow-x-clip">
+      {/* Backdrop: close-up eye photo (stock image), darkened so the copy stays readable and faded into the page */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[115svh] min-h-[46rem]">
+        <Image src="/landing/hero-bg.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[65%_center] opacity-60" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#060708_8%,rgba(6,7,8,0.55)_55%,rgba(6,7,8,0.25)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[45%] bg-[linear-gradient(180deg,transparent,#060708)]" />
+      </div>
       <PauseOffscreen />
       {/* 1 · The front door */}
       <section data-pause-offscreen className="sd-hero relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-12 px-5 pt-32 pb-28 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-28">
@@ -125,7 +131,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="sd-hero-eye relative mx-auto flex aspect-square w-full max-w-[32rem] items-center justify-center">
+        <div className="sd-hero-eye relative lg:top-44 mx-auto flex aspect-square w-full max-w-[32rem] items-center justify-center">
           <div className="orbit absolute inset-0" aria-hidden="true" />
           <div className="aperture-ring absolute inset-[9%] border-white/10" />
           <Retina size="size-[64%]" scan breathe radar priority />
@@ -228,6 +234,24 @@ export default function Home() {
           </div>
         ))}
       </div>
+
+      {/* 2a · The camera: a patient being examined at the clinic (stock photo) */}
+      <section aria-labelledby="camera-title" className="border-t border-white/[0.06]">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:py-28">
+          <div className="reveal relative aspect-[3/2] overflow-hidden rounded-[20px] border border-white/[0.08]">
+            <Image src="/landing/fundus-exam.jpg" alt="A clinician examining a patient's eye with an eye-exam instrument" fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" />
+          </div>
+          <div className="reveal">
+            <h2 id="camera-title" className="font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.1]">
+              One photo of the back of the eye
+            </h2>
+            <p className="mt-6 max-w-[30rem] text-[1.0625rem] leading-[1.7] text-ink-muted">
+              A fundus camera takes the picture in under a minute, and the health worker does not need to be an eye specialist.
+              NazarAI reads it from there.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* 2b · All five stages of the disease, as the model sees them */}
       <section aria-labelledby="grades-title" className="border-t border-white/[0.06]">
