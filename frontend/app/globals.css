@@ -405,11 +405,6 @@
 }
 
 /* ---------- Scroll-driven landing (pure CSS). Browsers without scroll timelines get the static page. ---------- */
-@property --n {
-  syntax: "<integer>";
-  inherits: false;
-  initial-value: 0;
-}
 /* Without scroll timelines the grades are a plain horizontal strip you can swipe. */
 .sd-hs-viewport { overflow-x: auto; scroll-snap-type: x proximity; }
 .sd-arch { transform: translateY(var(--arch, 0px)); }
@@ -429,7 +424,6 @@
   to { clip-path: inset(0 0 0 0 round 28px); transform: none; }
 }
 @keyframes sd-turn-in { from { transform: rotate(-50deg) scale(0.78); opacity: 0.15; } to { transform: none; opacity: 1; } }
-@keyframes sd-count { from { --n: 0; } to { --n: 99; } }
 
 @supports (animation-timeline: view()) {
   .sd-progress {
@@ -456,11 +450,6 @@
   .sd-band-rev { animation: sd-band-rev linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
   .sd-open { animation: sd-open linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
   .sd-turn-in { animation: sd-turn-in linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-  .sd-count-static { display: none; }
-  .sd-count::before {
-    content: counter(n); counter-reset: n var(--n);
-    animation: sd-count linear both; animation-timeline: view(); animation-range-start: entry 0%; animation-range-end: entry 75%;
-  }
 }
 
 @keyframes flood-in {
@@ -494,7 +483,7 @@
   @supports (animation-timeline: view()) {
     .reveal { animation-name: reveal-fade !important; animation-duration: auto !important; }
     /* Scroll-linked motion moves only as fast as the visitor scrolls, so it stays on. */
-    [class*="sd-"], .sd-count::before { animation-duration: auto !important; }
+    [class*="sd-"] { animation-duration: auto !important; }
   }
 }
 @keyframes reveal-fade { from { opacity: 0; } to { opacity: 1; } }

@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { CountUp } from "@/components/site/count-up";
 import { ArrowLink, QuietLink } from "@/components/ui/arrow-link";
 import { DISCLAIMER } from "@/lib/clinical";
 import { demoHref } from "@/lib/demo";
@@ -80,7 +81,7 @@ function Reading({ label, children, className, delay }: { label: string; childre
   );
 }
 
-function SectionIntro({ label, title, muted, children, centered }: { label: string; title: string; muted?: string; children?: React.ReactNode; centered?: boolean }) {
+function SectionIntro({ label, title, muted, children, centered }: { label: string; title: React.ReactNode; muted?: string; children?: React.ReactNode; centered?: boolean }) {
   return (
     <div className={`reveal ${centered ? "mx-auto max-w-4xl text-center" : "max-w-3xl"}`}>
       <p className="eyebrow">{label}</p>
@@ -159,7 +160,14 @@ export default function Home() {
       {/* 2 · Why, and how it works */}
       <section id="how-it-works" className="scroll-mt-28 border-t border-white/[0.06]">
         <div id="why-it-matters" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-28">
-          <SectionIntro label="Why it matters" title="34.5 million adults in Pakistan have diabetes." muted="There are 15 eye doctors per million people." centered>
+          <SectionIntro
+            label="Why it matters"
+            title={
+              <>
+                <CountUp value={34.5} decimals={1} className="min-w-[3.3ch]" /> million adults in Pakistan have diabetes.
+              </>
+            }
+            muted="There are 15 eye doctors per million people." centered>
             <p>
               Each of them needs a retina check every year. Diabetic retinopathy causes no symptoms until sight is lost, and it is
               treatable if caught early.
@@ -295,13 +303,8 @@ export default function Home() {
           <div className="max-w-3xl">
             <p className="eyebrow">Evidence, openly shared</p>
             <p className="font-display mt-6 text-[clamp(4.5rem,10vw,7rem)] leading-none tracking-[-0.06em] tabular-nums">
-              <span className="sr-only">99.4%</span>
-              <span aria-hidden="true">
-                <span className="sd-count">
-                  <span className="sd-count-static">99</span>
-                </span>
-                .4<span className="text-[0.5em] tracking-[-0.03em]">%</span>
-              </span>
+              <CountUp value={99.4} decimals={1} srText="99.4%" />
+              <span aria-hidden="true" className="text-[0.5em] tracking-[-0.03em]">%</span>
             </p>
             <p className="mt-6 text-[1.0625rem] leading-[1.7] text-ink-muted">
               of eyes that needed a specialist were caught (321 of 323) on 516 photos from IDRiD, an Indian dataset the model never
