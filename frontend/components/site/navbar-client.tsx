@@ -92,7 +92,7 @@ function NavbarView({ viewer, loading, pathname }: { viewer: NavViewer | null; l
                 href={l.href}
                 aria-current={isActive(l.href) ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-3.5 py-2.5 text-sm text-ink-muted transition-colors duration-150 hover:text-white",
+                  "nav-glow rounded-full px-3.5 py-2.5 text-sm text-ink-muted",
                   isActive(l.href) && "bg-white/10 text-white",
                 )}
               >
@@ -151,10 +151,10 @@ function NavbarView({ viewer, loading, pathname }: { viewer: NavViewer | null; l
             </>
           ) : (
             <>
-              <Button asChild variant="ghost" size="sm" className="hidden text-ink-foreground hover:bg-white/10 hover:text-white sm:inline-flex">
+              <Button asChild variant="ghost" size="sm" className="nav-glow hidden text-ink-foreground sm:inline-flex">
                 <Link href="/auth/sign-in">Sign in</Link>
               </Button>
-              <Button asChild>
+              <Button asChild className="nav-glow-cta">
                 {/* Plain <a>: the one-click route signs in, so it must never be prefetched */}
                 <a href={demoHref("health-worker")}>Try the demo</a>
               </Button>

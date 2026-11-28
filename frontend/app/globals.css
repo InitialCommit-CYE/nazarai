@@ -305,6 +305,22 @@
     box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 14px 30px -10px rgb(0 0 0 / 0.85);
   }
 
+  /* Navbar items: a warm golden glow on hover (owner's choice; the one place the site glows). */
+  .nav-glow {
+    transition: color 250ms ease, background-color 250ms ease, box-shadow 250ms ease, text-shadow 250ms ease;
+  }
+  .nav-glow:hover,
+  .nav-glow:focus-visible {
+    color: #f6cf72 !important;
+    text-shadow: 0 0 14px rgb(246 207 114 / 0.6);
+    background-color: rgb(232 176 75 / 0.1) !important;
+    box-shadow: inset 0 0 0 1px rgb(232 176 75 / 0.35), 0 0 22px -4px rgb(232 176 75 / 0.55);
+  }
+  .liquid-light.nav-glow-cta:hover,
+  .liquid-light.nav-glow-cta:focus-visible {
+    box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgb(232 176 75 / 0.55), 0 0 26px -2px rgb(232 176 75 / 0.65), 0 14px 30px -10px rgb(0 0 0 / 0.85);
+  }
+
   /* The round arrow chip inside a light pill: a small dark glass bead. */
   .liquid-chip {
     background: linear-gradient(180deg, #23272d, #060708);
@@ -494,6 +510,7 @@
   .reading-cycle { animation-duration: 12s !important; }
   .drift { animation: none !important; }
   .liquid, .liquid-light { transition-duration: 280ms !important; }
+  .nav-glow { transition-duration: 250ms !important; }
   .liquid:active, .liquid-light:active { transition-duration: 120ms !important; }
   .liquid:hover::after, .liquid-light:hover::after { animation-duration: 1.1s !important; }
   @supports (animation-timeline: view()) {
