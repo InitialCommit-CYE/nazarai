@@ -212,12 +212,12 @@ export default function Home() {
       </section>
 
       {/* Words that move sideways with the scroll */}
-      <div aria-hidden="true" className="overflow-hidden border-t border-white/[0.06] py-16 sm:py-20">
+      <div aria-hidden="true" className="flex flex-col gap-3 overflow-clip border-t border-white/[0.06] py-14 sm:py-16">
         {BANDS.map(([cls, words]) => (
-          <div key={cls} className={`${cls} flex w-max gap-[0.6em] whitespace-nowrap font-display text-[clamp(2.75rem,8vw,7rem)] leading-[1.1] tracking-[-0.045em]`}>
-            {[...words, ...words].map((w, i) => (
-              <span key={i} className={i % 2 ? "text-[#2a2d33]" : "text-foreground"}>
-                {w} <span className="text-[#2a2d33]">·</span>
+          <div key={cls} className={`${cls} flex w-max gap-[0.7em] whitespace-nowrap font-display text-[clamp(1.75rem,3.6vw,3.25rem)] leading-[1.15] tracking-[-0.035em]`}>
+            {[...words, ...words, ...words].map((w, i) => (
+              <span key={i} className={i % 2 ? "text-[#6b7178]" : "text-foreground"}>
+                {w} <span className="text-[#3a3e45]">·</span>
               </span>
             ))}
           </div>

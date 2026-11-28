@@ -422,8 +422,8 @@
 @keyframes sd-from-right { from { transform: translateX(22vw); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes sd-from-left-sm { from { transform: translateX(-80px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes sd-from-right-sm { from { transform: translateX(80px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes sd-band { from { transform: translateX(4%); } to { transform: translateX(-38%); } }
-@keyframes sd-band-rev { from { transform: translateX(-38%); } to { transform: translateX(4%); } }
+@keyframes sd-band { from { transform: translateX(0); } to { transform: translateX(-30%); } }
+@keyframes sd-band-rev { from { transform: translateX(-30%); } to { transform: translateX(0); } }
 @keyframes sd-open {
   from { clip-path: inset(0 14% 0 14% round 28px); transform: translateY(60px) scale(0.94); }
   to { clip-path: inset(0 0 0 0 round 28px); transform: none; }
