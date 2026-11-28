@@ -43,7 +43,7 @@ const SAFETY = [
   ["Tuned for sensitivity", "A missed eye costs more than an extra visit, so the threshold over-refers."],
 ];
 
-function Retina({ heat, size, scan, priority }: { heat?: boolean; size: string; scan?: boolean; priority?: boolean }) {
+function Retina({ heat, size, scan, breathe, radar, priority }: { heat?: boolean; size: string; scan?: boolean; breathe?: boolean; radar?: boolean; priority?: boolean }) {
   return (
     <div className={`relative shrink-0 overflow-hidden rounded-full bg-black ${size}`}>
       <Image
@@ -55,14 +55,16 @@ function Retina({ heat, size, scan, priority }: { heat?: boolean; size: string; 
         placeholder="blur"
         priority={priority}
       />
+      {breathe && <Image src={retinaHeat} alt="" fill sizes="(min-width: 1024px) 420px, 70vw" className="heat-breathe object-cover" loading="eager" />}
+      {radar && <div className="radar" aria-hidden="true" />}
       {scan && <div className="scan-line scan-once" aria-hidden="true" />}
     </div>
   );
 }
 
-function Reading({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
+function Reading({ label, children, className, delay }: { label: string; children: React.ReactNode; className?: string; delay?: string }) {
   return (
-    <div className={`absolute flex flex-col gap-0.5 rounded-2xl border border-white/10 bg-[#121418] px-4 py-3 ${className ?? ""}`}>
+    <div className={`absolute flex flex-col gap-0.5 rounded-2xl border border-white/10 bg-[#121418] px-4 py-3 ${className ?? ""}`} style={delay ? { animationDelay: delay } : undefined}>
       <span className="text-xs text-muted-foreground">{label}</span>
       <span className="text-[0.9375rem] font-medium">{children}</span>
     </div>
@@ -71,7 +73,7 @@ function Reading({ label, children, className }: { label: string; children: Reac
 
 function SectionIntro({ label, title, muted, children, centered }: { label: string; title: string; muted?: string; children?: React.ReactNode; centered?: boolean }) {
   return (
-    <div className={centered ? "mx-auto max-w-4xl text-center" : "max-w-3xl"}>
+    <div className={`reveal ${centered ? "mx-auto max-w-4xl text-center" : "max-w-3xl"}`}>
       <p className="eyebrow">{label}</p>
       <h2 className="font-display mt-5 text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.1] text-balance">
         {title}
@@ -116,9 +118,24 @@ export default function Home() {
         </div>
 
         <div className="relative mx-auto flex aspect-square w-full max-w-[32rem] items-center justify-center">
-          <div className="aperture-ring absolute inset-0" />
+          <div className="orbit absolute inset-0" aria-hidden="true" />
           <div className="aperture-ring absolute inset-[9%] border-white/10" />
-          <Retina size="size-[64%]" scan priority />
+          <Retina size="size-[64%]" scan breathe radar priority />
+          <div aria-hidden="true">
+            <Reading label="Photo quality" className="reading-cycle top-[6%] left-0" delay="0.8s">
+              <span className="flex items-center gap-2">
+                <span className="size-2 rounded-full bg-routine" /> Passed
+              </span>
+            </Reading>
+            <Reading label="Grade" className="reading-cycle top-[44%] right-0" delay="2.2s">
+              <span className="font-mono">2.05</span> · Moderate
+            </Reading>
+            <Reading label="Decision" className="reading-cycle bottom-[4%] left-[4%]" delay="3.6s">
+              <span className="flex items-center gap-2">
+                <span className="size-2 rounded-full bg-refer" /> Refer to eye specialist
+              </span>
+            </Reading>
+          </div>
         </div>
 
         <a href="#how-it-works" className="absolute bottom-8 left-5 flex min-h-11 items-center gap-3 text-xs text-ink-muted hover:text-foreground sm:left-8">
@@ -148,7 +165,7 @@ export default function Home() {
             </p>
           </SectionIntro>
 
-          <div className="mt-24 grid items-center gap-16 lg:grid-cols-2">
+          <div className="reveal mt-24 grid items-center gap-16 lg:grid-cols-2">
             <div>
               <h3 className="font-display text-3xl tracking-[-0.03em] sm:text-4xl">
                 So the photo is read
@@ -169,14 +186,14 @@ export default function Home() {
             </div>
 
             <div className="relative mx-auto flex aspect-square w-full max-w-[34rem] items-center justify-center">
-              <div className="aperture-ring absolute inset-0" />
-              <Retina heat size="size-[76%]" />
-              <Reading label="Photo quality" className="top-[14%] left-0">
+              <div className="orbit absolute inset-0" aria-hidden="true" />
+              <Retina heat radar size="size-[76%]" />
+              <Reading label="Photo quality" className="drift top-[14%] left-0">
                 <span className="flex items-center gap-2">
                   <span className="size-2 rounded-full bg-routine" aria-hidden /> Passed
                 </span>
               </Reading>
-              <Reading label="Grade" className="right-0 bottom-[16%]">
+              <Reading label="Grade" className="drift right-0 bottom-[16%]" delay="-2.5s">
                 <span className="font-mono">2.05</span> · Moderate
               </Reading>
             </div>
@@ -197,11 +214,11 @@ export default function Home() {
           </div>
           <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
             {GRADES.map((g) => (
-              <li key={g.g}>
+              <li key={g.g} className="reveal group">
                 <div className="relative aspect-square">
                   <div className="aperture-ring absolute inset-0" />
                   <div className="absolute inset-[8%] overflow-hidden rounded-full bg-black">
-                    <Image src={`/demo/${g.file}`} alt={`Retina photo, reference grade ${g.g} (${g.label})`} fill sizes="(min-width: 1024px) 220px, 45vw" className="scale-[1.3] object-cover" />
+                    <Image src={`/demo/${g.file}`} alt={`Retina photo, reference grade ${g.g} (${g.label})`} fill sizes="(min-width: 1024px) 220px, 45vw" className="scale-[1.3] object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.42]" />
                   </div>
                 </div>
                 <p className="mt-6 text-lg font-medium tracking-[-0.01em]">
@@ -219,7 +236,7 @@ export default function Home() {
 
       {/* 3 · The decision, the evidence */}
       <section id="evidence" className="scroll-mt-28 px-3 sm:px-5">
-        <div className="mx-auto max-w-[88rem] rounded-[28px] bg-[#d6d1c6] px-6 py-12 text-[#14110d] sm:px-12 sm:py-16">
+        <div className="reveal mx-auto max-w-[88rem] rounded-[28px] bg-[#d6d1c6] px-6 py-12 text-[#14110d] sm:px-12 sm:py-16">
           <p className="flex items-center gap-3 text-[0.8125rem] text-[#4a4339]">
             <span className="size-2 rounded-full bg-refer ring-[1.5px] ring-black/25" aria-hidden="true" />
             Then one clear instruction
@@ -238,7 +255,7 @@ export default function Home() {
           </ul>
         </div>
 
-        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-2 py-24 sm:px-3 lg:flex-row lg:items-end lg:justify-between">
+        <div className="reveal mx-auto flex max-w-7xl flex-col gap-10 px-2 py-24 sm:px-3 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <p className="eyebrow">Evidence, openly shared</p>
             <p className="font-display mt-6 text-[clamp(4.5rem,10vw,7rem)] leading-none tracking-[-0.06em] tabular-nums">
@@ -272,7 +289,7 @@ export default function Home() {
             </h2>
             <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed text-ink-muted">{DISCLAIMER.en}</p>
           </div>
-          <dl className="grid gap-x-12 sm:grid-cols-2">
+          <dl className="reveal grid gap-x-12 sm:grid-cols-2">
             {SAFETY.map(([t, d]) => (
               <div key={t} className="border-t border-white/[0.07] py-6">
                 <dt className="text-lg font-medium tracking-[-0.01em]">{t}</dt>
