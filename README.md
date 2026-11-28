@@ -10,7 +10,7 @@
 | | |
 |---|---|
 | Live app | https://nazarai-jade.vercel.app |
-| Video walkthrough (1:52) | https://youtu.be/qECydlCLc-E |
+| Video walkthrough (1:52) | https://www.youtube.com/watch?v=dTGZ_rhY4T0 |
 | Pitch deck | [docs/NazarAI-pitch-deck.pdf](docs/NazarAI-pitch-deck.pdf) |
 | Code | https://github.com/InitialCommit-CYE/nazarai |
 
