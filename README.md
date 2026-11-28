@@ -168,4 +168,4 @@ Hub (model weights) · Kaggle (training GPUs).
 > یہ اے آئی اسکریننگ کا نتیجہ ہے، طبی تشخیص نہیں۔ تصدیق اور علاج کے لیے آنکھوں کے ماہر ڈاکٹر سے رجوع کریں۔
 
 ## Team
-Mohid Fida (hosting, frontend, README) · Hassan (ML lead, training) · ML-2 (data & evaluation) · ML-3 (backend) · F (deck & research). _Remaining full names to be added._
+Mohid Fida (hosting, frontend, README) · Hassan (ML lead, training) · Muhammad Huzaifa (data & evaluation) · Maavia Khalid (backend) 
