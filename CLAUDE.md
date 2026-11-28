@@ -64,6 +64,7 @@
 - Judge path: README "For judges" box; `/screen` has "Try a sample case" for demo accounts; sample results show the IDRiD expert label ("Check it yourself").
 - `.github/workflows/keep-ml-awake.yml` pings the HF Space every 6 h so judges never hit a cold start. **Delete it after the finale (Dec 2).**
 - All screenings were cleared on 2026-11-28 before the demo video.
+- main was force-pushed on 2026-11-28 (commit messages reworded; code, authors and dates unchanged). Anyone with an older clone runs `git fetch && git reset --hard origin/main` before pushing. Never add AI co-author trailers to commits.
 - `ONBOARDING.md` is an uncommitted draft.
 
 ### Windows gotchas on this machine
