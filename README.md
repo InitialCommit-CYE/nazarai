@@ -9,8 +9,8 @@
 | | |
 |---|---|
 | Live app | https://nazarai-jade.vercel.app |
-| Video walkthrough (≤ 2 min) | _to be added_ |
-| Pitch deck | _to be added_ |
+| Video walkthrough (≤ 2 min) | https://youtu.be/qECydlCLc-E |
+| Pitch deck | [docs/NazarAI-pitch-deck.pdf](docs/NazarAI-pitch-deck.pdf) |
 
 Screening / triage support only. **Not a medical diagnosis.**
 
@@ -153,8 +153,6 @@ deployment). Testing: Playwright (visual checks), PGlite (embedded Postgres for 
 
 **APIs & hosting**: Vercel (frontend) · Supabase (auth, database, storage, realtime) · Hugging Face Spaces (ML service) and
 Hub (model weights) · Kaggle (training GPUs).
-
-**AI assistance**: code was written with Claude Code (Anthropic) as an AI coding assistant during the competition window.
 
 ## Intended use, limitations and safety
 - For screening adults with diabetes by trained health workers; every referral should be confirmed by an eye specialist.
