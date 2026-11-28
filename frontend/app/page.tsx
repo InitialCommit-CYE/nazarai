@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { CountUp } from "@/components/site/count-up";
+import { PauseOffscreen } from "@/components/site/pause-offscreen";
 import { ArrowLink, QuietLink } from "@/components/ui/arrow-link";
 import { DISCLAIMER } from "@/lib/clinical";
 import { demoHref } from "@/lib/demo";
@@ -98,8 +99,9 @@ function SectionIntro({ label, title, muted, children, centered }: { label: stri
 export default function Home() {
   return (
     <div className="-mt-[4.75rem] overflow-x-clip">
+      <PauseOffscreen />
       {/* 1 · The front door */}
-      <section className="sd-hero relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-12 px-5 pt-32 pb-28 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-28">
+      <section data-pause-offscreen className="sd-hero relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-12 px-5 pt-32 pb-28 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-28">
         <div className="sd-hero-copy relative z-10 max-w-[46rem]">
           <p className="flex items-center gap-3 text-[0.8125rem] text-ink-muted">
             <span className="size-2 rounded-full border-2 border-foreground" aria-hidden />
@@ -198,7 +200,7 @@ export default function Home() {
               </ol>
             </div>
 
-            <div className="relative mx-auto flex aspect-square w-full max-w-[34rem] items-center justify-center">
+            <div data-pause-offscreen className="relative mx-auto flex aspect-square w-full max-w-[34rem] items-center justify-center">
               <div className="orbit absolute inset-0" aria-hidden="true" />
               <Retina heat radar size="size-[76%]" className="sd-turn-in" />
               <Reading label="Photo quality" className="drift top-[14%] left-0">

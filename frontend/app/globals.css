@@ -192,9 +192,9 @@
   }
   /* Translucent material, only for chrome that floats over content (the navbar, the demo guide). */
   .glass {
-    background: rgb(11 12 14 / 0.72);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
-    backdrop-filter: blur(18px) saturate(160%);
+    background: rgb(11 12 14 / 0.8);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     border: 1px solid rgb(255 255 255 / 0.1);
   }
   .glass-strong {
@@ -222,8 +222,6 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    -webkit-backdrop-filter: blur(14px) saturate(180%);
-    backdrop-filter: blur(14px) saturate(180%);
   }
   .liquid::before,
   .liquid-light::before {
@@ -383,8 +381,8 @@
   inset: 0;
   border-radius: 9999px;
   pointer-events: none;
-  background: conic-gradient(from 0deg, transparent 0deg, rgb(255 255 255 / 0.28) 34deg, transparent 72deg);
-  mix-blend-mode: screen;
+  background: conic-gradient(from 0deg, transparent 0deg, rgb(255 255 255 / 0.22) 34deg, transparent 72deg);
+  will-change: transform;
   animation: radar-spin 5.5s linear infinite;
 }
 @keyframes heat-breathe {
@@ -443,8 +441,8 @@
 @keyframes sd-band { from { transform: translateX(0); } to { transform: translateX(-30%); } }
 @keyframes sd-band-rev { from { transform: translateX(-30%); } to { transform: translateX(0); } }
 @keyframes sd-open {
-  from { clip-path: inset(0 14% 0 14% round 28px); transform: translateY(60px) scale(0.94); }
-  to { clip-path: inset(0 0 0 0 round 28px); transform: none; }
+  from { opacity: 0.35; transform: translateY(70px) scale(0.9); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes sd-turn-in { from { transform: rotate(-50deg) scale(0.78); opacity: 0.15; } to { transform: none; opacity: 1; } }
 
@@ -462,6 +460,10 @@
   .sd-band-rev { animation: sd-band-rev linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
   .sd-open { animation: sd-open linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
   .sd-turn-in { animation: sd-turn-in linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+}
+
+[data-offscreen] :is(.radar, .orbit, .heat-breathe, .reading-cycle, .drift, .scan-line) {
+  animation-play-state: paused !important;
 }
 
 @keyframes flood-in {
