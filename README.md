@@ -1,16 +1,18 @@
 # NazarAI: AI diabetic retinopathy screening for Pakistan
 
 > Pakistan has the world's highest diabetes rate and 15 eye doctors per million people. Millions are going blind
-> from a disease that's preventable if caught early. NazarAI screens a retina photo in seconds, so specialists
-> only see the patients who need them.
+> from a disease that's preventable if caught early. A health worker takes one retina photo with a fundus camera;
+> NazarAI checks it, grades it and decides in seconds who must see an eye specialist, so specialists only see the
+> patients who need them.
 
-**Capital Youth Expo Hackathon 2026, Innovation Sprint, Track 2: Healthcare (04-HK).**
+**Capital Youth Expo Hackathon 2026, Innovation Sprint, Track 2: Healthcare (04-HK). Team Initial Commit.**
 
 | | |
 |---|---|
 | Live app | https://nazarai-jade.vercel.app |
-| Video walkthrough (≤ 2 min) | https://youtu.be/qECydlCLc-E |
+| Video walkthrough (1:52) | https://youtu.be/qECydlCLc-E |
 | Pitch deck | [docs/NazarAI-pitch-deck.pdf](docs/NazarAI-pitch-deck.pdf) |
+| Code | https://github.com/InitialCommit-CYE/nazarai |
 
 Screening / triage support only. **Not a medical diagnosis.**
 
@@ -39,7 +41,8 @@ Our own rough estimate: 27% × 34.5M ≈ **9 million** Pakistanis may have some 
 1. **Quality gate**: blurry, dark, over-exposed or non-retina photos are rejected with Urdu/English retake advice, never graded.
 2. **Grading**: EfficientNet-B3 ordinal regression → DR grade 0–4 on the International Clinical DR scale, with heuristic confidence.
 3. **Referral**: grade 0–1 rescreen in 12 months · grade 2 refer · grade 3–4 refer urgently. Sensitivity-first threshold; borderline results are referred.
-4. **Explainability**: Grad-CAM heatmap with overlay, opacity slider, side-by-side and zoom.
+4. **Explainability**: Grad-CAM heatmap with overlay, opacity slider, side-by-side and zoom. On the public sample photos the
+   dataset's own expert grade is shown next to the result, so anyone can check the model.
 5. **Patient report**: plain Urdu (Nastaliq, RTL) or English from fixed bilingual templates, built from the stored result only; PDF referral slip.
 6. **Referral worklist**: the clinic's screenings, urgent first, live updates; specialists and health workers book the
    appointment, record the outcome and add clinical notes. The AI result itself can never be edited.
@@ -168,4 +171,4 @@ Hub (model weights) · Kaggle (training GPUs).
 > یہ اے آئی اسکریننگ کا نتیجہ ہے، طبی تشخیص نہیں۔ تصدیق اور علاج کے لیے آنکھوں کے ماہر ڈاکٹر سے رجوع کریں۔
 
 ## Team
-Mohid Fida (hosting, frontend, README) · Hassan (ML lead, training) · Muhammad Huzaifa (data & evaluation) · Maavia Khalid (backend) 
+Team Initial Commit: Mohid Fida (hosting, frontend, README) · Hassan (ML lead, training) · Muhammad Huzaifa (data & evaluation) · Maavia Khalid (backend) 
