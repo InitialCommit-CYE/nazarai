@@ -14,7 +14,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Skeleton } from "@/components/ui/skeleton";
 import { demoHref } from "@/lib/demo";
 import { navFor, ROLE_LABEL, type AppRole } from "@/lib/roles";
 import { cn } from "@/lib/utils";
@@ -67,7 +66,9 @@ function NavbarView({ viewer, loading, pathname }: { viewer: NavViewer | null; l
   }, []);
   const signOutRef = useRef<HTMLFormElement>(null);
 
-  const links = loading ? [] : navFor(viewer?.role ?? null);
+  // While the session is being checked, paint the signed-out bar (what every first-time visitor sees), so the
+  // bar arrives complete with the page instead of popping in afterwards.
+  const links = navFor(loading ? null : (viewer?.role ?? null));
   const clinical = viewer?.role === "operator" || viewer?.role === "specialist";
   const isActive = (href: string) =>
     pathname != null &&
@@ -102,9 +103,7 @@ function NavbarView({ viewer, loading, pathname }: { viewer: NavViewer | null; l
         </div>
 
         <div className="flex items-center gap-1.5">
-          {loading ? (
-            <Skeleton className="size-9 rounded-full" />
-          ) : viewer ? (
+          {viewer && !loading ? (
             <>
               {clinical && (
                 <Button asChild size="sm" className="mr-1 hidden sm:inline-flex">
