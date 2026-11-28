@@ -131,7 +131,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="sd-hero-eye relative lg:top-44 mx-auto flex aspect-square w-full max-w-[32rem] items-center justify-center">
+        <div className="sd-hero-eye relative lg:top-32 lg:left-24 mx-auto lg:mr-0 flex aspect-square w-full max-w-[32rem] lg:max-w-[25rem] items-center justify-center">
           <div className="orbit absolute inset-0" aria-hidden="true" />
           <div className="aperture-ring absolute inset-[9%] border-white/10" />
           <Retina size="size-[64%]" scan breathe radar priority />
